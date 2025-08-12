@@ -43,5 +43,22 @@ function section2() {
     });
 }
 
-section1();
-section2();
+function section3() {
+  gsap.to(".section3 h1", {
+    transform: "translateX(-78%)",
+    delay: 0.5,
+    scrollTrigger: {
+      trigger: ".section3",
+      scroller: "body",
+    //   markers: true,
+      start: "top 0%",
+      end: "bottom 0%",
+      scrub: 5,
+      pin: true,
+    },
+  });
+}
+
+// section1();
+// section2();
+section3();

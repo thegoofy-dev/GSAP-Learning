@@ -95,11 +95,34 @@ h2 {
 .section3 {
   display: flex;
   justify-content: center;
-  flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
+  flex-direction: column;
   width: 100%;
   border: 5px solid orange;
+  position: relative;
+  background-color: rgb(154, 193, 203);
+  color: black;
+  overflow: hidden;
+}
+
+.section3 h3 {
+  position: sticky;
+  display: flex;
+  align-self: center;
+  text-align: center;
+  top: 20px;
+  font-size: 2vw;
+  z-index: 0;
+}
+
+.section3 h1 {
+  z-index: 1;
+  /* transform: translateX(-73%); */
+  position: relative;
+  text-transform: uppercase;
+  font-size: 50vw;
+  white-space: nowrap;
 }
 
 .section4 {
@@ -108,21 +131,5 @@ h2 {
   flex-direction: column;
   align-items: center;
   height: 100%;
-  width: 100%;
   border: 5px solid brown;
-}
-
-.section5 {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  width: 100%;
-  border: 5px solid skyblue;
-}
-
-section h1 {
-  top:50px;
-  border:2px solid white
 }
