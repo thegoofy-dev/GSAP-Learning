@@ -50,7 +50,7 @@ function section3() {
     scrollTrigger: {
       trigger: ".section3",
       scroller: "body",
-    //   markers: true,
+      //   markers: true,
       start: "top 0%",
       end: "bottom 0%",
       scrub: 5,
@@ -59,6 +59,34 @@ function section3() {
   });
 }
 
+function section4() {
+  initialPath = `M 50 250 Q 550 250 1150 250`;
+  finalPath = `M 50 250 Q 550 250 1150 250`;
+
+  const string = document.querySelector("#svg");
+
+  string.addEventListener("mousemove", function (dets) {
+    path = `M 50 250 Q ${dets.x} ${dets.y} 1150 250`;
+
+    gsap.to("#svg path", {
+      attr: { d: path },
+      duration: 0.3,
+      ease: "elastic.out",
+    });
+  });
+
+  string.addEventListener("mouseleave", function (dets) {
+    path = `M 50 250 Q 550 ${dets.y} 1150 250`;
+
+    gsap.to("#svg path", {
+      attr: { d: finalPath },
+      duration: 2,
+      ease: "elastic.out",
+    });
+  });
+}
+
 // section1();
 // section2();
-section3();
+// section3();
+section4();

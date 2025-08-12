@@ -21,6 +21,8 @@ body {
   height: 100%;
 }
 
+/* SECTION => 1 */
+
 .section1 {
   height: 100%;
   border: 5px solid purple;
@@ -42,15 +44,12 @@ h3 {
 }
 
 .box {
+  cursor: pointer;
+  opacity: 0;
   border: 2px dashed white;
   border-radius: 50px;
   height: 200px;
   width: 200px;
-}
-
-.box {
-  cursor: pointer;
-  opacity: 0;
 }
 
 .green {
@@ -69,6 +68,8 @@ h3 {
   background-color: rgb(197, 197, 50);
 }
 
+/* SECTION => 2 */
+
 .section2 {
   display: flex;
   justify-content: center;
@@ -85,12 +86,7 @@ h2 {
   font-size: xx-large;
 }
 
-.box1 {
-  border: 2px solid white;
-  border-radius: 50px;
-  height: 200px;
-  width: 200px;
-}
+/* SECTION => 3 */
 
 .section3 {
   display: flex;
@@ -125,6 +121,8 @@ h2 {
   white-space: nowrap;
 }
 
+/* SECTION => 4 */
+
 .section4 {
   display: flex;
   justify-content: center;
@@ -132,4 +130,17 @@ h2 {
   align-items: center;
   height: 100%;
   border: 5px solid brown;
+  background-color: peru;
+}
+
+#string {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#svg {
+  border: 2px solid white;
+  border-radius: 50px;
+  cursor: pointer;
 }
