@@ -86,7 +86,66 @@ function section4() {
   });
 }
 
-// section1();
-// section2();
-// section3();
+section1();
+section2();
+section3();
 section4();
+
+function section5() {
+  const main = document.querySelector(".main");
+  const solarImg = document.querySelector("#solarImg");
+  const cursor = document.querySelector("#cursor");
+
+  solarImg.addEventListener("mouseover", function () {
+    gsap.to(solarImg, {
+      scale: 1,
+      opacity: 1,
+      rotate: 270,
+      duration: 2,
+      delay: 0.3,
+      ease: "power1.out",
+      cursor: "pointer",
+    });
+  });
+
+  solarImg.addEventListener("mouseleave", function () {
+    gsap.to(solarImg, {
+      scale: 0.5,
+      opacity: 0,
+      rotate: 0,
+      delay: 0.3,
+      duration: 2,
+      cursor: "none",
+      ease: "power1.out",
+    });
+  });
+
+  main.addEventListener("mousemove", function (dets) {
+    gsap.to(cursor, {
+      x: dets.x,
+      y: dets.y,
+    });
+  });
+
+  solarImg.addEventListener("mouseenter", function () {
+    cursor.innerHTML = "Solar Eclipse";
+    gsap.to(cursor, {
+      scale: 3.5,
+      backgroundColor: "transparent",
+      fontSize: "3.5px",
+      borderRadius: "40%",
+      color: "#fb8b01",
+    });
+  });
+
+  solarImg.addEventListener("mouseleave", function () {
+    cursor.innerHTML = "";
+    gsap.to(cursor, {
+      backgroundColor: "whitesmoke",
+      scale: 1,
+      borderRadius: "50%",
+    });
+  });
+}
+
+section5();
