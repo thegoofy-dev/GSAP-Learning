@@ -1,5 +1,3 @@
-const tl = gsap.timeline({ repeat: -1, yoyo: true });
-
 function section1() {
   gsap.to(".box", {
     duration: 1,
@@ -27,6 +25,7 @@ function section1() {
 }
 
 function section2() {
+  const tl = gsap.timeline({ repeat: -1, yoyo: true });
   tl.from(".section2 h2", {
     y: -30,
     stagger: 0.2,
@@ -86,11 +85,6 @@ function section4() {
   });
 }
 
-section1();
-section2();
-section3();
-section4();
-
 function section5() {
   const main = document.querySelector(".main");
   const solarImg = document.querySelector("#solarImg");
@@ -148,4 +142,39 @@ function section5() {
   });
 }
 
-section5();
+function section6() {
+  const doorOpen = document.querySelector("#nav i");
+  const doorClose = document.querySelector("#full i");
+
+  const tl = gsap.timeline();
+  tl.to("#full", {
+    right: 0,
+    duration: 0.6,
+  });
+  tl.from("#full h4", {
+    x: "150px",
+    duration: 0.5,
+    stagger: 0.25,
+    opacity: 0,
+  });
+  tl.from("#full i", {
+    opacity: 0,
+  });
+
+  tl.pause();
+
+  doorOpen.addEventListener("click", function () {
+    tl.play();
+  });
+
+  doorClose.addEventListener("click", function () {
+    tl.reverse();
+  });
+}
+
+// section1();
+// section2();
+// section3();
+// section4();
+// section5();
+section6();

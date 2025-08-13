@@ -190,3 +190,74 @@ h2 {
   pointer-events: none; /* so it doesn’t block mouse events */
   z-index: 9999; /* above everything */
 }
+
+/* SECTION => 6 */
+
+.section6 {
+  width: 100%;
+  height: 100%;
+  background-image: url("https://images.unsplash.com/photo-1484875917039-ef5456f29257?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  border: 5px solid yellow;
+  color: #000000;
+}
+
+.section6 h1 {
+  text-align: center;
+}
+
+#nav {
+  /* border: 2px solid white; */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+#nav i,
+#full i {
+  font-size: 2.5rem;
+}
+
+#nav i:hover {
+  background: #dfa877;
+  border-radius: 10%;
+}
+
+#full {
+  width: 32%;
+  height: 100%;
+  background-color: #dfa5754c;
+  position: absolute;
+  border-top-left-radius: 10%;
+  border-bottom-left-radius: 10%;
+  top: 0;
+  right: -32%;
+  /* right: 0%; */
+  backdrop-filter: blur(10px);
+  padding: 6.5rem 5rem;
+  overflow: hidden;
+}
+
+#full h4 {
+  font-size: 3rem;
+  font-weight: lighter;
+  margin-bottom: 1rem;
+}
+
+#full i {
+  position: absolute;
+  top: 6.5%;
+  right: 4.5%;
+  cursor: pointer;
+  border-radius: 10%;
+  background: #dfa877;
+}
+
+body {
+  overflow-x: hidden;
+}
