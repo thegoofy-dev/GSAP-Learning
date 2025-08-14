@@ -172,9 +172,77 @@ function section6() {
   });
 }
 
+function section7() {
+  function breakText() {
+    // Grab the h2 element itself
+    const h2El = document.querySelector("#text h2");
+
+    // Get its text and trim spaces
+    const text = h2El.textContent.trim();
+
+    // Split into individual characters
+    const splittedText = text.split("");
+
+    // Wrap each character in a <span>
+    let clutter = "";
+
+    let halfValue = Math.floor(splittedText.length / 2);
+
+    splittedText.forEach(function (char, idx) {
+      if (idx < halfValue) {
+        if (char === " ") clutter += `<span class="a" >&nbsp;</span>`;
+        clutter += `<span class="a">${char}</span>`;
+      } else {
+        if (char === " ") clutter += `<span class="b" >&nbsp;</span>`;
+        clutter += `<span class = "b">${char}</span>`;
+      }
+    });
+
+    // Replace h2's content with the wrapped version
+    h2El.innerHTML = clutter;
+  }
+
+  breakText();
+
+  const texth2El = document.querySelector("#text h2");
+
+  // texth2El.addEventListener("mouseenter", function () {
+  //   gsap.from("h2 .a", {
+  //     y: 80,
+  //     opacity: 1,
+  //     duration: 0.65,
+  //     delay: 0.2,
+  //     stagger: 0.1,
+  //   });
+
+  //   gsap.from("h2 .b", {
+  //     y: 80,
+  //     opacity: 1,
+  //     duration: 0.65,
+  //     delay: 0.2,
+  //     stagger: -0.1,
+  //   });
+  // });
+
+  texth2El.addEventListener("mouseenter", function () {
+    gsap.fromTo(
+      "h2 .a",
+      { y: 80, opacity: 0 }, // start
+      { y: 0, opacity: 1, duration: 0.65, delay: 0.2, stagger: 0.1 }
+    );
+
+    gsap.fromTo(
+      "h2 .b",
+      { y: 80, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.65, delay: 0.2, stagger: -0.1 }
+    );
+  });
+}
+
 // section1();
 // section2();
 // section3();
 // section4();
 // section5();
-section6();
+// section6();
+// section7();
